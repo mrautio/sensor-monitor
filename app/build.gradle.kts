@@ -30,8 +30,23 @@ android {
         }
     }
 
+    // Release builds are signed when KEYSTORE_FILE and KEYSTORE_PASSWORD are set, and unsigned otherwise.
+    val keystoreFile = providers.environmentVariable("KEYSTORE_FILE").orNull
+    if (keystoreFile != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystoreFile)
+            storePassword = providers.environmentVariable("KEYSTORE_PASSWORD").get()
+            keyAlias = "sensormonitor"
+            keyPassword = storePassword
+            // v3 allows the key to be rotated later; v3.1 is only used once it has been.
+            enableV2Signing = false
+            enableV3Signing = true
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
