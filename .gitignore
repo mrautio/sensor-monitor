@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+
+# Package and signing files
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+
+!gradle/wrapper/gradle-wrapper.jar
