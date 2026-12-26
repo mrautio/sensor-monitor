@@ -1,5 +1,7 @@
 # Sensor Monitor
 
+[![Build](https://github.com/mrautio/sensor-monitor/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/mrautio/sensor-monitor/actions/workflows/build.yml?query=branch%3Amain)
+
 An Android app that measures the rate at which sensors deliver events, and uses it to detect when another app is listening to the same sensor.
 
 A sensor runs at the fastest rate any listener requests, and the system may deliver that rate to every listener. Receiving events faster than a sensor delivers alone therefore suggests that someone else is using it. The method is based on [ARMOUR](https://doi.org/10.1145/3734477.3734704) (Long et al., WiSec 2025).
