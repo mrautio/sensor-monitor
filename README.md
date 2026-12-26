@@ -6,6 +6,8 @@ An Android app that measures the rate at which sensors deliver events, and uses 
 
 A sensor runs at the fastest rate any listener requests, and the system may deliver that rate to every listener. Receiving events faster than a sensor delivers alone therefore suggests that someone else is using it. The method is based on [ARMOUR](https://doi.org/10.1145/3734477.3734704) (Long et al., WiSec 2025).
 
+<img src="docs/screenshot.png" width="300" alt="Sensor Monitor listening to the accelerometer at 1 Hz and detecting another listener as the received rate jumps from 15 Hz to 100 Hz">
+
 ## Features
 
 - Listen to several sensors at once, or to one sensor at custom rates
